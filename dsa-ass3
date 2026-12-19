@@ -1,0 +1,163 @@
+1. Build a Binary Search Tree and Search for a Value
+Aim: To create a Binary Search Tree and search for a given element.
+#include <iostream>
+using namespace std;
+struct Node {
+    int data;
+    Node *left, *right;
+};
+Node* insert(Node* root, int value) {
+    if (root == NULL) {
+        Node* temp = new Node{value, NULL, NULL};
+        return temp;
+    }
+    if (value < root->data)
+        root->left = insert(root->left, value);
+    else
+        root->right = insert(root->right, value);
+    return root;
+}
+bool search(Node* root, int key) {
+    if (root == NULL)
+        return false;
+    if (root->data == key)
+        return true;
+    if (key < root->data)
+        return search(root->left, key);
+    return search(root->right, key);
+}
+int main() {
+    Node* root = NULL;
+    root = insert(root, 50);
+    root = insert(root, 30);
+    root = insert(root, 70);
+    root = insert(root, 20);
+    root = insert(root, 40);
+    int key = 40;
+    if (search(root, key))
+        cout << key << " Found";
+    else
+        cout << key << " Not Found";
+
+    return 0;
+}
+Output:
+40 Found
+2. Recursive Tree Traversals
+Aim: To perform Inorder, Preorder and Postorder traversal using recursion.
+#include <iostream>
+using namespace std;
+struct Node {
+    int data;
+    Node *left, *right;
+};
+Node* create(int value) {
+    Node* temp = new Node;
+    temp->data = value;
+    temp->left = temp->right = NULL;
+    return temp;
+}
+void inorder(Node* root) {
+    if (root != NULL) {
+        inorder(root->left);
+        cout << root->data << " ";
+        inorder(root->right);
+    }
+}
+void preorder(Node* root) {
+    if (root != NULL) {
+        cout << root->data << " ";
+        preorder(root->left);
+        preorder(root->right);
+    }
+}
+void postorder(Node* root) {
+    if (root != NULL) {
+        postorder(root->left);
+        postorder(root->right);
+        cout << root->data << " ";
+    }
+}
+int main() {
+    Node* root = create(10);
+    root->left = create(20);
+    root->right = create(30);
+    root->left->left = create(40);
+    root->left->right = create(50);
+    cout << "Inorder: ";
+    inorder(root);
+    cout << "\nPreorder: ";
+    preorder(root);
+    cout << "\nPostorder: ";
+    postorder(root);
+    return 0;
+}
+Output:
+Inorder: 40 20 50 10 30
+Preorder: 10 20 40 50 30
+Postorder: 40 50 20 30 10
+3. Implement a HashMap Using Arrays
+Aim: To implement a simple HashMap using an array.
+#include <iostream>
+using namespace std;
+int main() {
+    int hashTable[10];
+    for (int i = 0; i < 10; i++)
+        hashTable[i] = -1;
+    int values[] = {12, 25, 37, 49};
+    for (int i = 0; i < 4; i++) {
+        int index = values[i] % 10;
+        hashTable[index] = values[i];
+    }
+    cout << "Hash Table:\n";
+    for (int i = 0; i < 10; i++) {
+        cout << i << " : " << hashTable[i] << endl;
+    }
+    return 0;
+}
+Output:
+Hash Table:
+0 : -1
+1 : -1
+2 : 12
+3 : -1
+4 : -1
+5 : 25
+6 : -1
+7 : 37
+8 : -1
+9 : 49
+4. Hash Table Using Linear Probing
+Aim: To resolve collisions using linear probing.
+#include <iostream>
+using namespace std;
+int main() {
+    int hashTable[10];
+    for (int i = 0; i < 10; i++)
+        hashTable[i] = -1;
+    int values[] = {12, 22, 32, 42};
+    for (int i = 0; i < 4; i++) {
+        int index = values[i] % 10;
+        while (hashTable[index] != -1) {
+            index = (index + 1) % 10;
+        }
+        hashTable[index] = values[i];
+    }
+    cout << "Hash Table:\n";
+    for (int i = 0; i < 10; i++) {
+        cout << i << " : " << hashTable[i] << endl;
+    }
+    return 0;
+}
+Output:
+Hash Table:
+0 : -1
+1 : -1
+2 : 12
+3 : 22
+4 : 32
+5 : 42
+6 : -1
+7 : -1
+8 : -1
+9 : -1
