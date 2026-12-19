@@ -1,0 +1,108 @@
+Mini Project – Contact Directory Using BST
+Aim: To create a Contact Directory using a Binary Search Tree with Insert, Search, Delete and Alphabetical Display operations.
+#include <iostream>
+#include <string>
+using namespace std;
+struct Node {
+    string name;
+    string phone;
+    Node *left, *right;
+};
+Node* createNode(string name, string phone) {
+    Node* temp = new Node;
+    temp->name = name;
+    temp->phone = phone;
+    temp->left = temp->right = NULL;
+    return temp;
+}
+Node* insert(Node* root, string name, string phone) {
+    if (root == NULL)
+        return createNode(name, phone);
+    if (name < root->name)
+        root->left = insert(root->left, name, phone);
+    else if (name > root->name)
+        root->right = insert(root->right, name, phone);
+    else
+        root->phone = phone;
+    return root;
+}
+void search(Node* root, string name) {
+    if (root == NULL) {
+        cout << "Contact Not Found\n";
+        return;
+    }
+    if (name == root->name) {
+        cout << "Name: " << root->name << endl;
+        cout << "Phone: " << root->phone << endl;
+    }
+    else if (name < root->name)
+        search(root->left, name);
+    else
+        search(root->right, name);
+}
+Node* minimum(Node* root) {
+    while (root->left != NULL)
+        root = root->left;
+    return root;
+}
+Node* deleteContact(Node* root, string name) {
+    if (root == NULL)
+        return NULL;
+    if (name < root->name)
+        root->left = deleteContact(root->left, name);
+    else if (name > root->name)
+        root->right = deleteContact(root->right, name);
+    else {
+        if (root->left == NULL) {
+            Node* temp = root->right;
+            delete root;
+            return temp;
+        }
+        if (root->right == NULL) {
+            Node* temp = root->left;
+            delete root;
+            return temp;
+        }
+        Node* temp = minimum(root->right);
+        root->name = temp->name;
+        root->phone = temp->phone;
+        root->right = deleteContact(root->right, temp->name);
+    }
+    return root;
+}
+void inorder(Node* root) {
+    if (root != NULL) {
+        inorder(root->left);
+        cout << root->name << " - "
+             << root->phone << endl;
+        inorder(root->right);
+    }
+}
+int main() {
+    Node* root = NULL;
+    root = insert(root, "Arun", "9876543210");
+    root = insert(root, "Bala", "9876543211");
+    root = insert(root, "Kavi", "9876543212");
+    root = insert(root, "Divya", "9876543213");
+    cout << "Contact Directory:\n";
+    inorder(root);
+    cout << "\nSearching Contact:\n";
+    search(root, "Kavi");
+    root = deleteContact(root, "Bala");
+    cout << "\nAfter Deletion:\n";
+    inorder(root);
+    return 0;
+}
+Output:
+Contact Directory:
+Arun - 9876543210
+Bala - 9876543211
+Divya - 9876543213
+Kavi - 9876543212
+Searching Contact:
+Name: Kavi
+Phone: 9876543212
+After Deletion:
+Arun - 9876543210
+Divya - 9876543213
+Kavi - 9876543212
